@@ -67,13 +67,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .skip-link:focus{top:1rem}
 .wrap{width:min(var(--wrap), calc(100% - 2*var(--gut)));margin-inline:auto}
 
-/* subtle drafting-grid ground */
+/* ambient background: drafting grid + soft navy glow */
 body::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background-image:
+    radial-gradient(700px 420px at 12% -5%, rgba(110,147,214,.10), transparent 60%),
+    radial-gradient(760px 460px at 88% 10%, rgba(110,147,214,.07), transparent 55%),
+    radial-gradient(900px 600px at 50% 110%, rgba(30,48,80,.5), transparent 65%),
     linear-gradient(rgba(160,160,160,.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(160,160,160,.03) 1px, transparent 1px);
-  background-size:44px 44px;
+  background-size:auto, auto, auto, 44px 44px, 44px 44px;
 }
 
 /* ============================ HEADER / TABS ============================ */
@@ -147,10 +150,12 @@ body::before{
 
 .sec-head{margin-bottom:clamp(2rem,5vh,3rem)}
 .sec-eyebrow{
-  display:flex;align-items:center;gap:.7rem;
-  font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--font-mono);font-size:.74rem;letter-spacing:.16em;
   text-transform:uppercase;color:var(--accent);font-weight:500;
   margin-bottom:.9rem;
+  padding:.28rem .7rem;border:1px solid var(--line-2);border-radius:var(--radius-sm);
+  background:rgba(110,147,214,.05);
 }
 
 .sec-title{
@@ -209,6 +214,11 @@ body::before{
 .btn--line{border:1px solid var(--line-2);color:var(--ink)}
 .btn--line:hover{border-color:var(--accent);color:var(--accent);background:rgba(160,160,160,.06)}
 .hero-photo{position:relative;justify-self:end;width:min(330px,100%)}
+.hero-photo::before{
+  content:"";position:absolute;inset:-14px;z-index:-1;border-radius:calc(var(--radius) + 10px);
+  background:radial-gradient(120% 120% at 60% 20%, rgba(110,147,214,.14), transparent 70%);
+  filter:blur(6px);
+}
 .photo-frame{
   position:relative;aspect-ratio:4/5;overflow:hidden;
   background:var(--paper);border:1px solid var(--line-2);
@@ -231,6 +241,58 @@ body::before{
   .hero-grid{grid-template-columns:1fr;gap:2.4rem}
   .hero-photo{justify-self:center;width:min(280px,70vw)}
   .hero-top{flex-direction:column;align-items:flex-start;gap:.6rem}
+  .hero-name{font-size:clamp(2.6rem,13vw,4.2rem)}
+}
+
+/* ============================ ROADMAP (Home) ============================ */
+.roadmap{
+  margin-top:clamp(3.5rem,8vh,5.5rem);
+  padding-top:clamp(2rem,4vh,3rem);
+  border-top:1px solid var(--line);
+}
+.roadmap-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.6rem;
+  margin-bottom:1.8rem;
+}
+.roadmap-label{
+  font-family:var(--font-display);font-weight:800;
+  font-size:clamp(1.3rem,2.6vw,1.7rem);color:var(--ink-strong);
+}
+.roadmap-note{
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+.roadmap-track{
+  list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;
+}
+.rpoint{
+  position:relative;text-align:left;padding:1.5rem 1.3rem 1.3rem;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);
+  display:flex;flex-direction:column;gap:.35rem;
+  transition:transform .18s ease, border-color .18s ease, background-color .18s ease;
+}
+.rpoint:hover{transform:translateY(-4px);border-color:var(--accent);background:var(--bg-2)}
+.rpoint .r-dot{
+  position:absolute;top:-9px;left:1.3rem;width:18px;height:18px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px var(--bg);
+}
+.rpoint .r-step{
+  font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;
+}
+.rpoint .r-title{font-family:var(--font-display);font-weight:700;font-size:1.15rem;color:var(--ink-strong)}
+.rpoint .r-desc{font-size:.82rem;color:var(--ink-3);line-height:1.45}
+.roadmap-track::before{
+  content:"";display:none;
+}
+@media(max-width:900px){
+  .roadmap-track{grid-template-columns:1fr 1fr;gap:.9rem}
+  .rpoint{padding:1.3rem 1.1rem 1.1rem;width:100%}
+}
+@media(max-width:560px){
+  .roadmap-track{grid-template-columns:1fr}
+  .rpoint .r-dot{left:1.1rem}
 }
 
 /* ============================ COURSE ============================ */
@@ -246,11 +308,12 @@ body::before{
 }
 .course-copy p{color:var(--ink-2);margin-bottom:.9rem;font-size:.98rem}
 .course-copy p:last-child{margin-bottom:0}
-.course-spec{background:var(--bg-2);border:1px solid var(--line);display:flex;flex-direction:column}
+.course-spec{background:linear-gradient(160deg, var(--bg-2), var(--panel));border:1px solid var(--line);display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden}
 .spec-head{
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  padding:1rem 1.4rem;border-bottom:1px solid var(--line);
+  padding:1.1rem 1.4rem;border-bottom:1px solid var(--line);
   font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
+  background:rgba(110,147,214,.06);
 }
 
 .spec-list{list-style:none;padding:0 1.4rem}
@@ -275,13 +338,23 @@ body::before{
   border:1px solid var(--line);padding:1.4rem 1.4rem 1.2rem;
   border-radius:var(--radius);
   display:flex;flex-direction:column;gap:.6rem;
-  transition:transform .18s ease, border-color .18s ease, background-color .18s ease;
+  transition:transform .18s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+  overflow:hidden;
 }
-.act-card:hover{transform:translateY(-3px);border-color:var(--line-2);background:var(--bg-2)}
+.act-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg, var(--accent), rgba(110,147,214,.15));
+  opacity:0;transition:opacity .18s ease;
+}
+.act-card:hover{transform:translateY(-3px);border-color:var(--line-2);background:var(--bg-2);box-shadow:0 14px 30px rgba(4,9,18,.45)}
+.act-card:hover::before{opacity:1}
 .act-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
 .act-num{
-  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;
+  display:inline-flex;align-items:center;
+  font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;
   color:var(--accent);font-weight:600;text-transform:uppercase;
+  background:rgba(110,147,214,.08);border:1px solid rgba(110,147,214,.25);
+  padding:.2rem .55rem;border-radius:var(--radius-sm);
 }
 .act-tag{
   font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
@@ -294,7 +367,8 @@ body::before{
   font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
   border-top:1px solid var(--line);padding-top:.8rem;margin-top:.2rem;
 }
-.act-foot .open{color:var(--accent);font-weight:600}
+.act-foot .open{color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:.35rem;transition:gap .16s ease}
+.act-card:hover .act-foot .open{gap:.6rem}
 
 @media(max-width:1020px){.act-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.act-grid{grid-template-columns:1fr}}
@@ -381,10 +455,12 @@ body::before{
 .reflect-panel p{color:var(--ink-2);font-size:1.02rem;line-height:1.78;margin-bottom:1.15rem}
 .reflect-panel p:last-child{margin-bottom:0}
 .reflect-pull{
-  margin:1.8rem 0;padding:1.4rem 1.5rem;background:var(--bg-2);border:1px solid var(--line);
+  margin:1.8rem 0;padding:1.6rem 1.6rem;
+  background:linear-gradient(135deg, var(--bg-2), var(--panel));
+  border:1px solid var(--line-2);
   border-radius:var(--radius);
   font-family:var(--font-display);font-weight:700;
-  font-size:clamp(1.1rem,2.2vw,1.35rem);line-height:1.4;color:var(--ink);
+  font-size:clamp(1.1rem,2.2vw,1.35rem);line-height:1.45;color:var(--ink-strong);
 }
 .reflect-pull span{color:var(--accent)}
 .signoff{
@@ -394,9 +470,18 @@ body::before{
 .signoff .s-name{font-family:var(--font-display);font-weight:900;font-size:1.8rem;color:var(--ink-strong)}
 .signoff .s-role{font-family:var(--font-mono);font-size:.7rem;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
 .lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.4rem}
-.lesson{background:var(--panel);border:1px solid var(--line);padding:1.4rem 1.3rem;border-radius:var(--radius)}
-.lesson .l-num{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);font-weight:600}
-.lesson h3{font-family:var(--font-display);font-weight:700;font-size:1.15rem;margin:.5rem 0 .4rem;color:var(--ink-strong)}
+.lesson{
+  background:var(--panel);border:1px solid var(--line);padding:1.4rem 1.3rem;border-radius:var(--radius);
+  position:relative;transition:transform .18s ease, border-color .18s ease;
+}
+.lesson:hover{transform:translateY(-3px);border-color:var(--line-2)}
+.lesson .l-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:var(--radius-sm);
+  font-family:var(--font-mono);font-size:.74rem;color:var(--bg);
+  background:var(--accent);font-weight:600;
+}
+.lesson h3{font-family:var(--font-display);font-weight:700;font-size:1.15rem;margin:.6rem 0 .4rem;color:var(--ink-strong)}
 .lesson p{color:var(--ink-2);font-size:.9rem;line-height:1.5}
 @media(max-width:820px){.lessons{grid-template-columns:1fr}}
 
@@ -404,6 +489,7 @@ body::before{
 .about-grid{display:grid;grid-template-columns:300px 1fr;gap:clamp(1.6rem,3.5vw,3rem);align-items:start}
 .about-portrait .frame{
   aspect-ratio:4/5;overflow:hidden;background:var(--paper);border:1px solid var(--line-2);
+  border-radius:var(--radius);
   box-shadow:0 20px 40px rgba(4,9,18,.45);
 }
 .about-portrait .frame img{width:100%;height:100%;object-fit:cover}
@@ -419,10 +505,18 @@ body::before{
   display:inline-flex;align-items:center;gap:.5rem;
   font-weight:600;font-size:.9rem;color:var(--ink);
   border:1px solid var(--line-2);padding:.45rem 1rem;border-radius:var(--radius-sm);
+  transition:border-color .16s ease, background-color .16s ease, color .16s ease;
 }
+.hobby:hover{border-color:var(--accent);color:var(--accent);background:rgba(110,147,214,.06)}
 
 .about-facts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.8rem;border-top:1px solid var(--line);padding-top:1.6rem}
-.fact .f-k{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.fact{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem 1.1rem;
+  transition:border-color .16s ease, transform .16s ease;
+}
+.fact:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.fact .f-k{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .fact .f-v{font-weight:600;margin-top:.2rem;color:var(--ink-strong)}
 @media(max-width:820px){
   .about-grid{grid-template-columns:1fr}
@@ -450,10 +544,24 @@ body::before{
 footer.site-footer{
   border-top:1px solid var(--line);background:var(--bg-2);
 }
+.footer-big{
+  width:min(var(--wrap), calc(100% - 2*var(--gut)));margin-inline:auto;
+  padding:clamp(2.5rem,6vh,4rem) 0 1.8rem;
+}
+.footer-line{
+  font-family:var(--font-display);font-weight:900;
+  font-size:clamp(2.4rem,7vw,4.5rem);line-height:1;color:var(--ink-strong);
+  letter-spacing:-.02em;
+}
+.footer-sub{
+  margin-top:.7rem;font-family:var(--font-mono);font-size:.7rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+}
 .footer-inner{
   width:min(var(--wrap), calc(100% - 2*var(--gut)));margin-inline:auto;
-  padding:2rem 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1.4rem 0 2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;
   font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+  border-top:1px solid var(--line);
 }
 .footer-inner b{font-family:var(--font-body);font-weight:700;color:var(--ink-strong);letter-spacing:0;text-transform:none}
 
@@ -575,6 +683,48 @@ footer.site-footer{
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- ===== ROADMAP ===== -->
+    <div class="wrap roadmap">
+      <div class="roadmap-head">
+        <p class="roadmap-label">The journey</p>
+        <p class="roadmap-note">Follow the portfolio from start to finish</p>
+      </div>
+      <ol class="roadmap-track">
+        <li>
+          <button class="rpoint" data-tabgo="course">
+            <span class="r-dot" aria-hidden="true"></span>
+            <span class="r-step">01</span>
+            <span class="r-title">Course Subject</span>
+            <span class="r-desc">The course this portfolio belongs to</span>
+          </button>
+        </li>
+        <li>
+          <button class="rpoint" data-tabgo="activities">
+            <span class="r-dot" aria-hidden="true"></span>
+            <span class="r-step">02</span>
+            <span class="r-title">Activities</span>
+            <span class="r-desc">Thirteen hands-on activities</span>
+          </button>
+        </li>
+        <li>
+          <button class="rpoint" data-tabgo="reflection">
+            <span class="r-dot" aria-hidden="true"></span>
+            <span class="r-step">03</span>
+            <span class="r-title">Reflection</span>
+            <span class="r-desc">What the semester taught me</span>
+          </button>
+        </li>
+        <li>
+          <button class="rpoint" data-tabgo="about">
+            <span class="r-dot" aria-hidden="true"></span>
+            <span class="r-step">04</span>
+            <span class="r-title">About the Author</span>
+            <span class="r-desc">Who is behind the portfolio</span>
+          </button>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -716,9 +866,13 @@ footer.site-footer{
 
 <!-- ============================ FOOTER ============================ -->
 <footer class="site-footer">
+  <div class="footer-big">
+    <p class="footer-line">Francis E. Reyes</p>
+    <p class="footer-sub">Technology for Teaching and Learning 1 · 2026</p>
+  </div>
   <div class="footer-inner">
     <span><b>Francis E. Reyes</b> · E-Portfolio</span>
-    <span>Technology for Teaching and Learning 1</span>
+    <span>University of Camarines Norte · Abaño Campus</span>
     <span>© 2026 · 1st Semester</span>
   </div>
 </footer>
