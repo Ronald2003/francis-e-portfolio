@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1524">
+<title>Francis E. Reyes — E-Portfolio · TTL 1</title>
+<meta name="description" content="The e-portfolio of Francis E. Reyes, a third-year BTLEd student in Home Economics — course subject, activities, and reflection for Technology for Teaching and Learning 1 (PCK2).">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta property="og:title" content="Francis E. Reyes — E-Portfolio">
+<meta property="og:description" content="A semester of Technology for Teaching and Learning 1 — course, activities, and reflection.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141210'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='700' font-size='30' fill='%23E4DCC5' text-anchor='middle'%3EFR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===================================================================
+   FRANCIS E. REYES — E-PORTFOLIO
+   Dark · Technical / workshop-manual art style · tab-driven
+   =================================================================== */
+:root{
+  --bg:#0B1524;
+  --bg-2:#15233A;
+  --bg-3:#1E3050;
+  --panel:#101B2E;
+  --paper:#1A2A45;
+  --ink:#a0a0a0;
+  --ink-2:#a0a0a0;
+  --ink-3:#818181;
+  --ink-strong:#d4d4d4;
+  --line:#2A3A55;
+  --line-2:#3C5070;
+  --accent:#6E93D6;
+  --accent-deep:#5B7FC0;
+  --tint:#a0a0a0;
+  --radius:2px;
+  --radius-sm:2px;
+  --font-display:'Archivo','Arial Narrow',sans-serif;
+  --font-body:'Archivo','Segoe UI',sans-serif;
+  --font-mono:'IBM Plex Mono','Courier New',monospace;
+  --wrap:1200px;
+  --gut:24px;
+  --nav:72px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--accent);color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip-link{
+  position:fixed;top:-100px;left:1rem;z-index:300;
+  padding:.7rem 1.2rem;background:var(--ink);color:var(--bg);
+  font-weight:700;border-radius:var(--radius-sm);transition:top .2s;
+}
+.skip-link:focus{top:1rem}
+.wrap{width:min(var(--wrap), calc(100% - 2*var(--gut)));margin-inline:auto}
+
+/* subtle drafting-grid ground */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(160,160,160,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160,160,160,.03) 1px, transparent 1px);
+  background-size:44px 44px;
+}
+
+/* ============================ HEADER / TABS ============================ */
+.site-header{
+  position:sticky;top:0;z-index:200;
+  background:rgba(11,21,36,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  width:min(var(--wrap), calc(100% - 2*var(--gut)));
+  margin-inline:auto;height:var(--nav);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.brand{display:flex;align-items:center;gap:.8rem;min-height:44px}
+.brand .mark{
+  display:grid;place-items:center;width:34px;height:34px;
+  background:var(--accent);color:var(--bg);
+  font-family:var(--font-display);font-weight:900;font-size:1rem;border-radius:var(--radius-sm);
+}
+.brand .name{
+  font-family:var(--font-display);font-weight:900;font-size:1.15rem;
+  letter-spacing:.02em;line-height:1;
+}
+.brand .name em{font-style:normal;color:var(--ink-3)}
+.brand .sub{
+  display:block;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;
+  color:var(--ink-3);text-transform:uppercase;margin-top:.28rem;
+}
+.tabs{display:flex;align-items:center;gap:2px;list-style:none}
+.tab{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:.5rem .95rem;
+  font-family:var(--font-display);font-weight:700;font-size:.95rem;letter-spacing:.02em;
+  color:var(--ink-3);border-radius:var(--radius-sm);white-space:nowrap;
+  transition:color .18s, background-color .18s;
+}
+.tab:hover{color:var(--ink);background:rgba(160,160,160,.06)}
+.tab.active{color:var(--ink);background:rgba(160,160,160,.10)}
+.tab.active::after{
+  content:"";position:absolute;left:.8rem;right:.8rem;bottom:.24rem;height:2px;
+  background:var(--accent);border-radius:var(--radius-sm);
+}
+.tab-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center;border-radius:var(--radius-sm);border:1px solid var(--line-2)}
+.tab-toggle:hover{background:rgba(160,160,160,.06)}
+.tab-toggle .bars{width:18px;height:2px;background:var(--ink);position:relative;border-radius:3px}
+.tab-toggle .bars::before,.tab-toggle .bars::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);border-radius:3px}
+.tab-toggle .bars::before{top:-6px}
+.tab-toggle .bars::after{top:6px}
+.mobile-tabs{display:none}
+@media(max-width:860px){
+  .tabs{display:none}
+  .tab-toggle{display:inline-flex}
+  .brand .sub{display:none}
+  .mobile-tabs{
+    display:block;border-top:1px solid var(--line);background:var(--bg-2);
+    overflow:hidden;max-height:0;transition:max-height .3s ease;
+  }
+  .mobile-tabs.open{max-height:320px}
+  .mobile-tabs-row{display:flex;flex-direction:column;padding:.6rem}
+  .mobile-tabs-row .tab{justify-content:flex-start;min-height:46px;border-bottom:1px solid var(--line)}
+  .mobile-tabs-row .tab:last-child{border-bottom:0}
+  .mobile-tabs-row .tab.active::after{display:none}
+  .mobile-tabs-row .tab.active{background:rgba(160,160,160,.10);color:var(--ink)}
+}
+
+/* ============================ PAGE / TAB PANELS ============================ */
+.page{display:none;padding:clamp(2.6rem,7vh,4.5rem) 0 clamp(3.5rem,9vh,5.5rem);animation:pageIn .4s ease}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.sec-head{margin-bottom:clamp(2rem,5vh,3rem)}
+.sec-eyebrow{
+  display:flex;align-items:center;gap:.7rem;
+  font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:500;
+  margin-bottom:.9rem;
+}
+
+.sec-title{
+  font-family:var(--font-display);font-weight:900;
+  font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.02;letter-spacing:-.015em;color:var(--ink-strong);
+}
+
+.sec-sub{margin-top:.9rem;max-width:58ch;color:var(--ink-2);font-size:1.02rem}
+
+/* ============================ HOME / HERO ============================ */
+.hero{
+  min-height:calc(100svh - var(--nav));
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(48px,8vh,80px) 0 clamp(32px,5vh,56px);
+}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2.4rem}
+.hero-stamp{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-2);
+  border:1px solid var(--line-2);padding:.45rem .9rem;border-radius:var(--radius-sm);
+}
+
+.hero-folio{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .78fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero-name{
+  font-family:var(--font-display);font-weight:900;
+  font-size:clamp(3rem,9vw,6.6rem);line-height:.96;letter-spacing:-.02em;color:var(--ink-strong);
+}
+.hero-name .last{color:var(--accent)}
+.hero-name .small{
+  display:block;font-family:var(--font-mono);font-weight:500;
+  font-size:clamp(.85rem,1.8vw,1rem);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:1.1rem;
+}
+.hero-sub{
+  margin-top:1.3rem;font-size:1.05rem;color:var(--ink-2);
+  max-width:50ch;
+}
+.hero-spec{
+  margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;
+  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+}
+.hero-spec b{display:block;font-family:var(--font-body);font-weight:700;font-size:.98rem;letter-spacing:0;text-transform:none;color:var(--ink-strong);margin-top:.15rem}
+.hero-actions{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  min-height:48px;padding:.8rem 1.6rem;border-radius:var(--radius-sm);
+  font-family:var(--font-display);font-weight:700;font-size:1rem;letter-spacing:.01em;
+  transition:transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn--accent{background:var(--accent);color:#0B1524;box-shadow:0 8px 22px rgba(30,48,80,.35)}
+.btn--accent:hover{background:#82A6DF;box-shadow:0 12px 28px rgba(30,48,80,.4)}
+.btn--line{border:1px solid var(--line-2);color:var(--ink)}
+.btn--line:hover{border-color:var(--accent);color:var(--accent);background:rgba(160,160,160,.06)}
+.hero-photo{position:relative;justify-self:end;width:min(330px,100%)}
+.photo-frame{
+  position:relative;aspect-ratio:4/5;overflow:hidden;
+  background:var(--paper);border:1px solid var(--line-2);
+  border-radius:var(--radius);
+  box-shadow:0 24px 48px rgba(4,9,18,.45);
+}
+.photo-frame img{width:100%;height:100%;object-fit:cover}
+.photo-frame .grid-lines{position:absolute;inset:0;pointer-events:none;opacity:.4;
+  background-image:linear-gradient(rgba(160,160,160,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(160,160,160,.06) 1px,transparent 1px);background-size:34px 34px}
+.photo-tag{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:.8rem 1rem;background:rgba(11,21,36,.85);color:var(--ink);
+  font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  border-top:1px solid var(--line-2);
+}
+.photo-tag .id{color:var(--accent)}
+@media(max-width:900px){
+  .hero{min-height:0}
+  .hero-grid{grid-template-columns:1fr;gap:2.4rem}
+  .hero-photo{justify-self:center;width:min(280px,70vw)}
+  .hero-top{flex-direction:column;align-items:flex-start;gap:.6rem}
+}
+
+/* ============================ COURSE ============================ */
+.course-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.5rem;align-items:stretch}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  padding:clamp(1.6rem,3.5vw,2.5rem);
+  border-radius:var(--radius);
+}
+.course-copy .lead{
+  font-family:var(--font-display);font-weight:700;font-size:clamp(1.3rem,2.4vw,1.6rem);
+  line-height:1.3;color:var(--ink-strong);margin-bottom:1.1rem;
+}
+.course-copy p{color:var(--ink-2);margin-bottom:.9rem;font-size:.98rem}
+.course-copy p:last-child{margin-bottom:0}
+.course-spec{background:var(--bg-2);border:1px solid var(--line);display:flex;flex-direction:column}
+.spec-head{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1rem 1.4rem;border-bottom:1px solid var(--line);
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
+}
+
+.spec-list{list-style:none;padding:0 1.4rem}
+.spec-row{
+  display:flex;gap:1.1rem;padding:1rem 0;border-bottom:1px solid var(--line);align-items:baseline;
+}
+.spec-row:last-child{border-bottom:0}
+.spec-row .k{
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);flex:0 0 118px;white-space:nowrap;
+}
+.spec-row .v{font-weight:600;font-size:.96rem;color:var(--ink-strong)}
+.spec-foot{padding:1rem 1.4rem;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+@media(max-width:820px){.course-grid{grid-template-columns:1fr}}
+
+/* ============================ ACTIVITIES ============================ */
+.act-head-flex{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.2rem;margin-bottom:2.2rem}
+.act-count{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
+.act-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.act-card{
+  position:relative;text-align:left;background:var(--panel);
+  border:1px solid var(--line);padding:1.4rem 1.4rem 1.2rem;
+  border-radius:var(--radius);
+  display:flex;flex-direction:column;gap:.6rem;
+  transition:transform .18s ease, border-color .18s ease, background-color .18s ease;
+}
+.act-card:hover{transform:translateY(-3px);border-color:var(--line-2);background:var(--bg-2)}
+.act-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.act-num{
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;
+  color:var(--accent);font-weight:600;text-transform:uppercase;
+}
+.act-tag{
+  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.28rem .7rem;border:1px solid var(--line-2);color:var(--ink-3);white-space:nowrap;border-radius:var(--radius-sm);
+}
+.act-title{font-family:var(--font-display);font-weight:700;font-size:1.3rem;line-height:1.12;color:var(--ink-strong)}
+.act-summary{color:var(--ink-2);font-size:.9rem;line-height:1.55;flex:1}
+.act-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  border-top:1px solid var(--line);padding-top:.8rem;margin-top:.2rem;
+}
+.act-foot .open{color:var(--accent);font-weight:600}
+
+@media(max-width:1020px){.act-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.act-grid{grid-template-columns:1fr}}
+
+/* ============================ OVERLAY (activity detail) ============================ */
+.overlay{
+  position:fixed;inset:0;z-index:400;background:var(--bg);
+  overflow-y:auto;overscroll-behavior:contain;display:none;
+}
+.overlay.open{display:block}
+.overlay-top{
+  position:sticky;top:0;z-index:5;background:rgba(11,21,36,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+.overlay-top .row{
+  width:min(var(--wrap), calc(100% - 2*var(--gut)));margin-inline:auto;
+  height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.btn--back{display:inline-flex;align-items:center;gap:.55rem;font-weight:700;font-size:.95rem;color:var(--ink);min-height:44px}
+.btn--back:hover .arr{transform:translateX(-4px)}
+.btn--back .arr{transition:transform .16s ease;display:inline-block;color:var(--accent)}
+.overlay-folio{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.overlay-body{width:min(880px, calc(100% - 2*var(--gut)));margin:0 auto;padding:clamp(2rem,6vh,3.4rem) 0 clamp(3rem,8vh,5rem)}
+.overlay-eyebrow{
+  display:flex;align-items:center;gap:.7rem;
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1rem;
+}
+
+.overlay-title{font-family:var(--font-display);font-weight:900;font-size:clamp(2rem,5vw,3rem);line-height:1.05;color:var(--ink-strong)}
+.overlay-sub{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:.6rem 0 1.6rem}
+.overlay-detail p{color:var(--ink-2);font-size:1.02rem;margin-bottom:1.1rem;max-width:64ch}
+.overlay-detail p:last-child{margin-bottom:0}
+.viewer{margin-top:2.2rem}
+.viewer-stage{
+  position:relative;aspect-ratio:16/10;background:var(--paper);
+  border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;
+  border-radius:var(--radius);
+}
+.viewer-stage--doc{aspect-ratio:3/4;background:#181b22}
+.viewer-stage img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.viewer-stage iframe{width:100%;height:100%;border:0}
+.viewer-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(11,21,36,.78);color:var(--ink);border:1px solid var(--line-2);font-size:1.3rem;
+  display:grid;place-items:center;transition:background-color .16s ease;
+}
+.viewer-nav:hover{background:var(--accent);color:var(--bg)}
+.viewer-nav--prev{left:.9rem}
+.viewer-nav--next{right:.9rem}
+.viewer-counter{
+  position:absolute;top:.9rem;right:.9rem;padding:.3rem .8rem;border-radius:var(--radius-sm);
+  background:rgba(11,21,36,.8);color:var(--ink);
+  font-family:var(--font-mono);font-size:.7rem;border:1px solid var(--line-2);border-radius:var(--radius-sm);
+}
+.viewer-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:.5rem;padding-top:.9rem}
+.viewer-thumb{aspect-ratio:16/10;border:2px solid transparent;border-radius:var(--radius-sm);overflow:hidden;padding:0;background:var(--paper)}
+.viewer-thumb img{width:100%;height:100%;object-fit:cover}
+.viewer-thumb.is-active{border-color:var(--accent)}
+.viewer-file{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;
+  background:var(--bg-2);border:1px solid var(--line);padding:1.2rem 1.3rem;
+  border-radius:var(--radius);
+}
+.viewer-file .f-name{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--ink-strong)}
+.viewer-file .f-meta{font-family:var(--font-mono);font-size:.66rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em;margin-top:.2rem}
+.viewer-link{
+  background:var(--bg-2);border:1px solid var(--line);padding:1.3rem 1.4rem;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;
+  border-radius:var(--radius);
+}
+.viewer-link .l-title{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--ink-strong)}
+.viewer-link .l-sub{font-family:var(--font-mono);font-size:.66rem;color:var(--ink-3);margin-top:.2rem;text-transform:uppercase;letter-spacing:.1em}
+@media(max-width:640px){
+  .viewer-nav{width:38px;height:38px}
+  .viewer-nav--prev{left:.4rem}
+  .viewer-nav--next{right:.4rem}
+}
+
+/* ============================ REFLECTION ============================ */
+.reflect-wrap{max-width:860px}
+.reflect-panel{padding-left:clamp(1.1rem,3vw,1.8rem)}
+.reflect-panel p{color:var(--ink-2);font-size:1.02rem;line-height:1.78;margin-bottom:1.15rem}
+.reflect-panel p:last-child{margin-bottom:0}
+.reflect-pull{
+  margin:1.8rem 0;padding:1.4rem 1.5rem;background:var(--bg-2);border:1px solid var(--line);
+  border-radius:var(--radius);
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(1.1rem,2.2vw,1.35rem);line-height:1.4;color:var(--ink);
+}
+.reflect-pull span{color:var(--accent)}
+.signoff{
+  margin-top:2.2rem;padding-top:1.5rem;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;
+}
+.signoff .s-name{font-family:var(--font-display);font-weight:900;font-size:1.8rem;color:var(--ink-strong)}
+.signoff .s-role{font-family:var(--font-mono);font-size:.7rem;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.4rem}
+.lesson{background:var(--panel);border:1px solid var(--line);padding:1.4rem 1.3rem;border-radius:var(--radius)}
+.lesson .l-num{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);font-weight:600}
+.lesson h3{font-family:var(--font-display);font-weight:700;font-size:1.15rem;margin:.5rem 0 .4rem;color:var(--ink-strong)}
+.lesson p{color:var(--ink-2);font-size:.9rem;line-height:1.5}
+@media(max-width:820px){.lessons{grid-template-columns:1fr}}
+
+/* ============================ ABOUT ============================ */
+.about-grid{display:grid;grid-template-columns:300px 1fr;gap:clamp(1.6rem,3.5vw,3rem);align-items:start}
+.about-portrait .frame{
+  aspect-ratio:4/5;overflow:hidden;background:var(--paper);border:1px solid var(--line-2);
+  box-shadow:0 20px 40px rgba(4,9,18,.45);
+}
+.about-portrait .frame img{width:100%;height:100%;object-fit:cover}
+.about-portrait .cap{
+  margin-top:.9rem;display:flex;justify-content:space-between;gap:1rem;
+  font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+}
+.about-name{font-family:var(--font-display);font-weight:900;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.05;color:var(--ink-strong)}
+.about-role{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:.6rem 0 1.2rem;font-weight:500}
+.about-bio p{color:var(--ink-2);margin-bottom:1rem;font-size:1rem}
+.hobbies{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0}
+.hobby{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-weight:600;font-size:.9rem;color:var(--ink);
+  border:1px solid var(--line-2);padding:.45rem 1rem;border-radius:var(--radius-sm);
+}
+
+.about-facts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.8rem;border-top:1px solid var(--line);padding-top:1.6rem}
+.fact .f-k{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.fact .f-v{font-weight:600;margin-top:.2rem;color:var(--ink-strong)}
+@media(max-width:820px){
+  .about-grid{grid-template-columns:1fr}
+  .about-portrait{max-width:300px}
+  .about-facts{grid-template-columns:1fr 1fr}
+}
+.strip{margin-top:2.6rem}
+.strip-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.9rem}
+.strip-head h3{font-family:var(--font-display);font-weight:700;font-size:1.2rem;color:var(--ink-strong)}
+.strip-head span{font-family:var(--font-mono);font-size:.66rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em}
+.strip-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
+.strip-item{position:relative;aspect-ratio:4/5;overflow:hidden;padding:0;border:1px solid var(--line);background:var(--paper);border-radius:var(--radius-sm)}
+.strip-item img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.strip-item:hover img{transform:scale(1.04)}
+.strip-item::after{
+  content:"ENLARGE";position:absolute;inset:0;display:grid;place-items:center;
+  background:rgba(11,21,36,.6);color:var(--ink);
+  font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;
+  opacity:0;transition:opacity .2s ease;
+}
+.strip-item:hover::after{opacity:1}
+@media(max-width:640px){.strip-row{grid-template-columns:repeat(3,1fr)}}
+
+/* ============================ FOOTER ============================ */
+footer.site-footer{
+  border-top:1px solid var(--line);background:var(--bg-2);
+}
+.footer-inner{
+  width:min(var(--wrap), calc(100% - 2*var(--gut)));margin-inline:auto;
+  padding:2rem 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+}
+.footer-inner b{font-family:var(--font-body);font-weight:700;color:var(--ink-strong);letter-spacing:0;text-transform:none}
+
+/* ============================ LIGHTBOX ============================ */
+.lightbox{
+  position:fixed;inset:0;z-index:500;display:none;
+  align-items:center;justify-content:center;background:rgba(11,21,36,.94);
+  padding:2.5rem;
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(92vw,1200px);max-height:82vh;object-fit:contain;box-shadow:0 30px 60px rgba(4,9,18,.6)}
+.lightbox .cap{
+  position:absolute;bottom:1.4rem;left:50%;transform:translateX(-50%);
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;color:var(--ink-2);
+  background:rgba(11,21,36,.7);padding:.4rem 1rem;border-radius:var(--radius-sm);border:1px solid var(--line-2);white-space:nowrap;
+}
+.lightbox .close{
+  position:absolute;top:1.2rem;right:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:rgba(160,160,160,.08);color:var(--ink);font-size:1.2rem;display:grid;place-items:center;
+  transition:background-color .16s ease;
+}
+.lightbox .close:hover{background:var(--accent);color:var(--bg)}
+.lightbox .nav{
+  position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;
+  background:rgba(160,160,160,.08);color:var(--ink);font-size:1.4rem;display:grid;place-items:center;
+  transition:background-color .16s ease;
+}
+.lightbox .nav:hover{background:var(--accent);color:var(--bg)}
+.lightbox .nav--prev{left:1rem}
+.lightbox .nav--next{right:1rem}
+@media(max-width:640px){
+  .lightbox{padding:1rem}
+  .lightbox .nav{width:40px;height:40px;font-size:1.1rem}
+  .lightbox .nav--prev{left:.4rem}
+  .lightbox .nav--next{right:.4rem}
+}
+
+/* ============================ ENTRANCE ============================ */
+@media (prefers-reduced-motion: no-preference){
+  .hero [data-enter]{opacity:0;transform:translateY(12px);animation:rise .6s cubic-bezier(.22,1,.36,1) forwards}
+  .hero [data-enter="1"]{animation-delay:.08s}
+  .hero [data-enter="2"]{animation-delay:.16s}
+  .hero [data-enter="3"]{animation-delay:.24s}
+  .hero [data-enter="4"]{animation-delay:.32s}
+  .hero [data-enter="5"]{animation-delay:.4s}
+  .hero [data-enter="6"]{animation-delay:.48s}
+}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#home">Skip to main content</a>
+
+<!-- ============================ HEADER / TABS ============================ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#home" data-tabgo="home" aria-label="Francis E. Reyes, home">
+      <span class="mark">FR</span>
+      <span>
+        <span class="name">Francis Reyes<em> · E-Portfolio</em></span>
+        <span class="sub">TTL 1 · PCK2 · 2026</span>
+      </span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <ul class="tabs">
+        <li><button class="tab active" data-tab="home">Home</button></li>
+        <li><button class="tab" data-tab="course">Course Subject</button></li>
+        <li><button class="tab" data-tab="activities">Activities</button></li>
+        <li><button class="tab" data-tab="reflection">Reflection</button></li>
+        <li><button class="tab" data-tab="about">About the Author</button></li>
+      </ul>
+    </nav>
+    <button class="tab-toggle" id="tabToggle" aria-expanded="false" aria-controls="mobileTabs" aria-label="Toggle navigation menu">
+      <span class="bars" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="mobile-tabs" id="mobileTabs">
+    <nav class="mobile-tabs-row" aria-label="Mobile navigation">
+      <button class="tab" data-tab="home">Home</button>
+      <button class="tab" data-tab="course">Course Subject</button>
+      <button class="tab" data-tab="activities">Activities</button>
+      <button class="tab" data-tab="reflection">Reflection</button>
+      <button class="tab" data-tab="about">About the Author</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================ HOME ============================ -->
+  <section class="page active" id="home">
+    <div class="wrap hero">
+      <div class="hero-top">
+        <span class="hero-stamp"> Technology for Teaching &amp; Learning 1</span>
+        <span class="hero-folio">FR · E-Portfolio · 1st Sem 2026</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="hero-name"><span class="small">E-Portfolio</span>Francis <span class="last">E. Reyes</span></span>
+          <p class="hero-sub" data-enter>This portfolio collects a semester of Technology for Teaching and Learning 1 — the course, thirteen activities, and the reflection.</p>
+          <div class="hero-spec" data-enter="1">
+            <div><b>Third-year</b>Year level</div>
+            <div><b>Home Economics</b>Major</div>
+            <div><b>13 activities</b>This semester</div>
+          </div>
+          <div class="hero-actions" data-enter="2">
+            <button class="btn btn--accent" data-tabgo="activities">See the activities <span aria-hidden="true">→</span></button>
+            <button class="btn btn--line" data-tabgo="course">About the course</button>
+          </div>
+        </div>
+        <div class="hero-photo" data-enter="3">
+          <div class="photo-frame">
+            <span class="grid-lines" aria-hidden="true"></span>
+            <img src="assets/img/profile.jpg" alt="Portrait of Francis E. Reyes">
+            <div class="photo-tag"><span>Francis E. Reyes</span><span class="id">PCK2 · TTL1</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ COURSE SUBJECT ============================ -->
+  <section class="page" id="course">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-eyebrow">01 — Course Subject</p>
+        <h2 class="sec-title">About the course</h2>
+        <p class="sec-sub">Technology for Teaching and Learning 1 — the subject this portfolio belongs to.</p>
+      </div>
+      <div class="course-grid">
+        <div class="panel course-copy">
+          <p class="lead">Technology for Teaching and Learning 1 (TTL 1) introduces pre-service teachers to the principles, frameworks, and practical uses of ICT in education.</p>
+          <p>Through hands-on activities, digital content creation, and critical reflection, the course prepares future educators to bring technology into learner-centered classrooms — meaningfully, creatively, and ethically.</p>
+          <p>Most of the activities in this portfolio come from this course: training an AI, generating images, building a lesson plan, turning it into a presentation and an interactive app, and reflecting on what each one means for teaching.</p>
+        </div>
+        <div class="panel course-spec">
+          <div class="spec-head"><span>Specification</span></div>
+          <ul class="spec-list">
+            <li class="spec-row"><span class="k">Course code</span><span class="v">PCK2</span></li>
+            <li class="spec-row"><span class="k">Instructor</span><span class="v">Aldrin Jake Asis, MAEd</span></li>
+            <li class="spec-row"><span class="k">Term</span><span class="v">1st Semester / 2026</span></li>
+            <li class="spec-row"><span class="k">Program</span><span class="v">BTLEd — Home Economics</span></li>
+            <li class="spec-row"><span class="k">School</span><span class="v">Univ. of Camarines Norte · Abaño Campus</span></li>
+          </ul>
+          <div class="spec-foot">TTL 1 · PCK2 · 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ACTIVITIES ============================ -->
+  <section class="page" id="activities">
+    <div class="wrap">
+      <div class="act-head-flex">
+        <div class="sec-head" style="margin:0">
+          <h2 class="sec-title">The semester's work</h2>
+          <p class="sec-sub">Thirteen activities, each with its description and evidence. Select a card to open it.</p>
+        </div>
+        <p class="act-count">13 items · 1st sem 2026</p>
+      </div>
+      <div class="act-grid" id="actGrid"><!-- built by data --></div>
+    </div>
+  </section>
+
+  <!-- ============================ REFLECTION ============================ -->
+  <section class="page" id="reflection">
+    <div class="wrap reflect-wrap">
+      <div class="sec-head">
+        <p class="sec-eyebrow">03 — Reflection</p>
+        <h2 class="sec-title">Overall reflection</h2>
+        <p class="sec-sub">What the whole semester taught me — about technology, and about becoming a teacher.</p>
+      </div>
+      <div class="panel reflect-panel">
+        <p>Throughout all these activities, I have learned how important technology and Artificial Intelligence are in today's education. As a third-year BTLEd student majoring in Home Economics from Laniton, Basud, Camarines Norte, I realized that becoming a future educator requires continuous learning, patience, and the willingness to adapt to changes. Being a teacher is not just about sharing knowledge with students; it is also about finding new ways to make learning more interesting, meaningful, and effective.</p>
+        <p>Each activity gave me different experiences and lessons that helped me understand how technology can make teaching and learning easier and more engaging. During our survey activity, we gathered information from teachers about their knowledge, experiences, and use of AI in teaching. We asked them if they were familiar with different AI tools and how they used them in their teaching activities. Through this experience, I realized that some teachers are already familiar with AI, while others still need more knowledge and guidance on how to use it.</p>
+        <p>During our Oral Recitation and Week-Talk activities, I experienced feeling nervous and pressured, especially when answering questions in front of the class. In Week-Talk, our teacher randomly selected students through a duck race, which made the activity more exciting and challenging because we did not know whose name would be chosen. Although I sometimes felt nervous, these activities helped me become more confident, think quickly, and express my ideas.</p>
+        <p>Our World Café activity gave us the opportunity to share ideas and learn from one another while discussing five educational topics: Edgar Dale's Cone of Experience, TPACK, SAMR, Bloom's Digital Taxonomy, and the ASSURE Model. Meanwhile, our Mental Health Advocacy Campaign taught me the importance of spreading awareness, showing kindness, and understanding the struggles of people experiencing mental health challenges through our video presentation.</p>
+        <p>I also gained useful knowledge from completing the online certificate course entitled "Mindset for Success: Thriving as a Distance Learner Student" offered by Arden University. Through this course, I learned the importance of managing my time, staying motivated, developing self-discipline, and maintaining a positive mindset, especially when facing challenges in my studies.</p>
+        <p>In Unit 6, which focused on Innovative Technologies for Teaching, Learning, and Assessment, I explored different digital tools, performance tasks, alternative assessments, and AI-generated feedback. In Unit 7, about Social, Ethical, and Legal Responsibilities in Technology Use, I learned about digital citizenship, the Nine Elements of Digital Citizenship, and the Five Tenets of Global Digital Citizenship. These activities reminded me that using technology is not only about knowing how to operate digital tools but also about using them properly and responsibly. Simple practices such as creating strong passwords, protecting personal information, and being careful when using online platforms are important in keeping ourselves safe in the digital world.</p>
+        <div class="reflect-pull">One activity I enjoyed most was Teachable Machine — we trained an AI to recognize objects, and the more examples we gave it, the better it learned. <span>AI needs proper training and enough information to perform accurately.</span></div>
+        <p>In our Generate Image activity, I discovered how AI can turn our ideas, emotions, and memories into visual artwork by simply providing descriptions or instructions. It showed me how technology can support creativity and help people express their ideas in different ways.</p>
+        <p>Another interesting experience was using Gamma AI to transform our lesson about Computer Hardware Architecture, Component Functions, and Standard System Assembly and Diagnostics into a well-organized PowerPoint presentation. We also used AI Studio to turn the same lesson into an interactive web-based application with features such as tabs, a timer, an assembly checklist, a quiz, and a rubric calculator. Through these activities, I realized that AI can help future teachers prepare instructional materials and create interactive learning activities more easily.</p>
+        <p>Furthermore, creating a detailed lesson plan with the assistance of AI helped us organize the SMART objectives, learning activities, procedures, and assessment rubrics. However, I also learned that we should not depend entirely on AI because teachers still need to check the accuracy of the information and make sure that the materials are appropriate for their students.</p>
+        <p>These activities have taught me many things, not only about technology but also about myself as a student and a future educator. I realized that becoming a good teacher in this fast-changing technological world requires patience, creativity, confidence, and a willingness to learn new things. Some activities challenged me — especially those that required me to answer questions in front of my classmates or share my ideas — but they also helped me improve and discover things that I can do better.</p>
+        <p>I learned that AI and other digital tools can make teaching easier by helping teachers prepare lessons, create presentations, develop activities, and assess students' learning. However, technology alone is not enough because students still need a teacher who can guide, understand, encourage, and support them.</p>
+        <div class="reflect-pull">As a future Home Economics teacher, I want to keep improving my knowledge and skills, explore more educational technologies, and learn how to use AI <span>in a responsible and meaningful way.</span></div>
+        <p>I know that I still have a lot to learn and that I will face more challenges along the way, but I believe that every experience is an opportunity to grow. My goal is to become a responsible, patient, and effective educator who can inspire students, share practical knowledge, and help them develop skills that they can use not only in school but also in their everyday lives.</p>
+        <div class="signoff">
+          <span class="s-name">— Francis E. Reyes</span>
+          <span class="s-role">BTLEd · Home Economics · TTL 1 · 2026</span>
+        </div>
+      </div>
+      <div class="lessons">
+        <div class="lesson">
+          <span class="l-num">01</span>
+          <h3>Adapt and learn</h3>
+          <p>Becoming an educator means continuous learning, patience, and adapting to change — especially with technology.</p>
+        </div>
+        <div class="lesson">
+          <span class="l-num">02</span>
+          <h3>AI is a tool</h3>
+          <p>AI helps prepare lessons, presentations, and activities — but the teacher checks the accuracy and stays in charge.</p>
+        </div>
+        <div class="lesson">
+          <span class="l-num">03</span>
+          <h3>Teach with heart</h3>
+          <p>Technology alone is not enough. Students still need a teacher who guides, understands, encourages, and supports them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ABOUT THE AUTHOR ============================ -->
+  <section class="page" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-eyebrow">04 — About the Author</p>
+        <h2 class="sec-title">Who I am</h2>
+        <p class="sec-sub">The person behind the portfolio.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-portrait">
+          <div class="frame"><img src="assets/img/author/01.jpg" alt="Francis E. Reyes"></div>
+          <div class="cap"><span>Francis E. Reyes</span><span>BTLEd · HE</span></div>
+        </div>
+        <div>
+          <h3 class="about-name">Francis E. Reyes</h3>
+          <p class="about-role">Third-year · BTLEd, major in Home Economics</p>
+          <div class="about-bio">
+            <p>Hello everyone! My name is Francis E. Reyes. I am currently a third-year college student taking Bachelor of Technology and Livelihood Education (BTLEd), major in Home Economics, at the University of Camarines Norte — College of Abaño Campus.</p>
+            <p>I would describe myself as a friendly, approachable, and cheerful person. I enjoy meeting new people, making friends, and working with others. I am also willing to learn new things and face challenges that will help me grow as a person and as a future educator.</p>
+            <p>That's all about me. Thank you for listening — it's nice to meet you all!</p>
+          </div>
+          <div class="hobbies">
+            <span class="hobby">Basketball</span>
+            <span class="hobby">Biking</span>
+            <span class="hobby">Photo &amp; video editing</span>
+          </div>
+          <div class="about-facts">
+            <div class="fact"><div class="f-k">Program</div><div class="f-v">BTLEd — Home Economics</div></div>
+            <div class="fact"><div class="f-k">School</div><div class="f-v">Univ. of Camarines Norte · Abaño Campus</div></div>
+            <div class="fact"><div class="f-k">Hometown</div><div class="f-v">Laniton, Basud, Camarines Norte</div></div>
+            <div class="fact"><div class="f-k">Year level</div><div class="f-v">3rd Year College</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="strip-head">
+          <h3>Photos</h3>
+          <span>5 photos · select to enlarge</span>
+        </div>
+        <div class="strip-row" id="authorStrip"><!-- built by data --></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span><b>Francis E. Reyes</b> · E-Portfolio</span>
+    <span>Technology for Teaching and Learning 1</span>
+    <span>© 2026 · 1st Semester</span>
+  </div>
+</footer>
+
+<!-- ============================ ACTIVITY OVERLAY ============================ -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+  <div class="overlay-top">
+    <div class="row">
+      <button class="btn--back" id="overlayClose"><span class="arr" aria-hidden="true">←</span> Back to activities</button>
+      <span class="overlay-folio" id="overlayFolio">FR · E-Portfolio</span>
+    </div>
+  </div>
+  <div class="overlay-body">
+    <p class="overlay-eyebrow">02 — Activities</p>
+    <h2 class="overlay-title" id="overlayTitle">Activity</h2>
+    <p class="overlay-sub" id="overlaySub"></p>
+    <div class="overlay-detail" id="overlayDetail"></div>
+    <div class="viewer" id="overlayViewer"></div>
+  </div>
+</div>
+
+<!-- ============================ LIGHTBOX ============================ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="close" id="lbClose" aria-label="Close image viewer">✕</button>
+  <button class="nav nav--prev" id="lbPrev" aria-label="Previous image">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="nav nav--next" id="lbNext" aria-label="Next image">›</button>
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- ACTIVITIES DATA ---------------- */
+  var IMG = 'assets/img/activities/';
+  var ACTIVITIES = [
+    {id:'survey', num:'01', tag:'Field work', title:'Survey',
+     summary:'A survey of teachers on how they use AI in teaching, presented to the class.',
+     detail:['We asked teachers about their knowledge and experience with AI in the classroom — what tools they knew and how they used them in teaching. Some were already comfortable with AI; others were still learning.',
+             'After collecting the answers, we organized the results and presented them in front of the class. It gave us a clear picture of how far teachers have come with AI, and how far the rest still have to go.'],
+     media:{type:'gallery', files:['01.jpeg','02.jpeg'], cap:'Survey'},
+     evidence:'2 photos'},
+    {id:'teachable-machine', num:'02', tag:'Build', title:'Teachable Machine',
+     summary:'Training an AI to recognize objects — and seeing it learn from each new example.',
+     detail:['We trained an AI to recognize different objects by feeding it sample images for each category. At first it could not identify anything correctly; the more examples we added, the better it learned.',
+             'It was a hands-on lesson in what AI actually needs: proper training and enough information before it can be trusted to perform accurately.'],
+     media:{type:'gallery', files:['01.jpg','02.jpg'], cap:'Teachable Machine'},
+     evidence:'2 photos'},
+    {id:'lesson-plan', num:'03', tag:'Document', title:'Lesson Plan',
+     summary:'A detailed lesson plan on computer hardware, built with AI assistance.',
+     detail:['We built a detailed lesson plan about Computer Hardware Architecture, Component Functions, and Standard System Assembly and Diagnostics. AI helped us organize the SMART objectives, learning activities, procedures, and assessment rubrics.',
+             'It made lesson planning faster and more organized — but the plan still needed our own review and adjustment based on the students and the resources available.'],
+     media:{type:'gallery', files:['01.jpg','02.jpg','03.jpg'], cap:'Lesson Plan'},
+     evidence:'3 photos'},
+    {id:'generate-image', num:'04', tag:'Create', title:'Generate Image',
+     summary:'Turning a description into a visual with AI — where the meaning still comes from us.',
+     detail:['We gave an AI a description or instruction, and it turned the idea into a visual image. It was a fast way to see how prompts and wording shape the result.',
+             'The picture came from the machine, but the emotions and meaning behind it still came from our own experiences and imagination. AI supports creativity — it does not replace it.'],
+     media:{type:'gallery', files:['01.jpg','02.jpg','03.jpg','04.jpeg'], cap:'Generate Image'},
+     evidence:'4 photos'},
+    {id:'pptx', num:'05', tag:'Present', title:'PowerPoint — Gamma',
+     summary:'Turning the hardware lesson into an organized slide deck with Gamma AI.',
+     detail:['Gamma AI transformed our lesson about Computer Hardware Architecture, Component Functions, and Standard System Assembly and Diagnostics into a well-organized PowerPoint presentation. It made the layout and ordering much faster.',
+             'Through this I learned how AI can help teachers prepare instructional materials more efficiently — and that the content still has to be checked for accuracy before it reaches the class.'],
+     media:{type:'pptx', file:'assets/files/Build-It-Diagnose-It-Make-It-Boot.pptx', name:'Build-It-Diagnose-It-Make-It-Boot.pptx'},
+     evidence:'1 file'},
+    {id:'aistudio', num:'06', tag:'Build', title:'Application — AI Studio',
+     summary:'The same lesson, rebuilt as an interactive web app with tabs, a timer, and a quiz.',
+     detail:['AI Studio turned our lesson plan into an interactive web-based application — with tabs, a timer, an assembly checklist, a quiz, and a rubric calculator. It made the lesson more engaging, organized, and practical.',
+             'AI can simplify application development, but a teacher still has to check the content, make sure it is safe, and guide students through the learning process.'],
+     media:{type:'gallery', files:['01.jpg','02.jpg','03.jpg','04.jpg'], cap:'AI Studio Application'},
+     evidence:'4 photos'},
+    {id:'oral-recitation', num:'07', tag:'Practice', title:'Oral Recitation',
+     summary:'Answering questions on the spot, in front of the class, under time pressure.',
+     detail:['Our teacher displayed questions on the television based on the lessons discussed in class. Each student had a limited amount of time to answer in front of the class.',
+             'It tested our recall and our confidence at the same time, and it forced us to think quickly and speak under pressure.'],
+     media:{type:'gallery', files:['01.jpeg','02.jpeg'], cap:'Oral Recitation'},
+     evidence:'2 photos'},
+    {id:'cert', num:'08', tag:'Learn', title:'Arden University Certificate',
+     summary:'Mindset for Success: Thriving as a Distance Learner Student.',
+     detail:['I attended and completed the online course "Mindset for Success: Thriving as a Distance Learner Student" offered by Arden University.',
+             'The course covered the importance of a positive mindset, managing time effectively, staying motivated, overcoming distractions, and developing self-discipline to succeed as a distance learner.'],
+     media:{type:'cert', file:'assets/files/certificate.pdf', name:'Certificate of Achievement'},
+     evidence:'Certificate PDF'},
+    {id:'unit6', num:'09', tag:'Learn', title:'Unit 6 — Innovative Technology',
+     summary:'Digital tools, performance tasks, and AI feedback for teaching, learning, and assessment.',
+     detail:['An online activity about Innovative Technologies for Teaching, Learning, and Assessment, where I explored different digital tools and technologies that make teaching and learning more effective and interactive.',
+             'I also completed activities involving performance tasks, assessment alternatives, AI feedback, and reflection — which helped me see how technology can improve the learning experience of students.'],
+     media:{type:'gallery', files:['01.jpg','02.jpg','03.jpg','04.jpg','05.jpg','06.jpg','07.jpg'], cap:'Unit 6 — Innovative Technology'},
+     evidence:'7 photos'},
+    {id:'word-cafe', num:'10', tag:'Discuss', title:'Word Café Activity',
+     summary:'A World Café discussion on five frameworks of technology-driven learning design.',
+     detail:['In our group activity, we took part in a World Café discussion about five topics: Edgar Dale\u2019s Cone of Experience, TPACK, SAMR, Bloom\u2019s Digital Taxonomy, and the ASSURE Model.',
+             'We shared ideas, exchanged information, and discussed our understanding of each topic with our groupmates — learning from one another about technology-driven learning design.'],
+     media:{type:'gallery', files:['01.jpg','02.jpg','03.jpg','04.jpg','05.jpg'], cap:'Word Café Activity'},
+     evidence:'5 photos'},
+    {id:'week-talk', num:'11', tag:'Play', title:'Week-Talk: Deal or No Deal',
+     summary:'A duck race picked who answered — nobody knew whose name would be chosen.',
+     detail:['During our Week-Talk activity, our teacher randomly selected students through a duck race to determine who would participate in the game. Nobody knew whose name would be chosen.',
+             'The excitement and pressure made the activity both challenging and enjoyable — testing our knowledge and confidence in front of the class.'],
+     media:{type:'gallery', files:['01.jpg','02.jpeg','03.jpeg'], cap:'Week-Talk: Deal or No Deal'},
+     evidence:'3 photos'},
+    {id:'unit7', num:'12', tag:'Learn', title:'Unit 7 — Social, Ethical & Legal',
+     summary:'Digital citizenship — its nine elements, the five tenets, and a commitment to stay safe online.',
+     detail:['An online activity about the Social, Ethical, and Legal Responsibilities in Technology Use. I learned about digital citizenship, global citizenship, the Nine Elements of Digital Citizenship, and the Five Tenets of Global Digital Citizenship.',
+             'I also made my own commitment to practice digital security and personal responsibility — strong passwords, keeping personal information private, and staying safe when using technology.'],
+     media:{type:'gallery', files:['01.jpg','02.jpg'], cap:'Unit 7 — Social, Ethical & Legal'},
+     evidence:'2 photos'},
+    {id:'advocacy', num:'13', tag:'Share', title:'Advocacy',
+     summary:'A video about mental health, acted out by my groupmates and me.',
+     detail:['We created an advocacy video about mental health to help people understand and become more aware of the struggles experienced by individuals facing mental health challenges.',
+             'My groupmates and I acted in the video to show real-life situations, spread awareness, encourage understanding, and remind everyone of the importance of caring for our mental health.'],
+     media:{type:'drive', url:'https://drive.google.com/file/d/1zyVx-6XiJ7f8cETO17vHSnq6r0VgW2Ox/view?usp=sharing', name:'Advocacy Video'},
+     evidence:'Video link'}
+  ];
+  var AUTHOR_PHOTOS = [
+    {src:'assets/img/author/01.jpg', cap:'Francis Reyes'},
+    {src:'assets/img/author/02.jpg', cap:'Photo 02'},
+    {src:'assets/img/author/03.jpg', cap:'Photo 03'},
+    {src:'assets/img/author/04.jpg', cap:'Photo 04'},
+    {src:'assets/img/author/05.jpg', cap:'Photo 05'}
+  ];
+
+  /* ---------------- TAB SYSTEM ---------------- */
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var tabToggle = document.getElementById('tabToggle');
+  var mobileTabs = document.getElementById('mobileTabs');
+  var activeTab = 'home';
+
+  function showTab(id){
+    activeTab = id;
+    tabBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.tab === id); });
+    pages.forEach(function(p){ p.classList.toggle('active', p.id === id); });
+    mobileTabs.classList.remove('open');
+    tabToggle.setAttribute('aria-expanded','false');
+    window.scrollTo({top:0, behavior:'auto'});
+  }
+  tabBtns.forEach(function(b){
+    b.addEventListener('click', function(){ showTab(b.dataset.tab); });
+  });
+  tabToggle.addEventListener('click', function(){
+    var open = mobileTabs.classList.toggle('open');
+    tabToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  /* brand and CTA buttons that switch tabs */
+  document.querySelectorAll('[data-tabgo]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      showTab(el.dataset.tabgo);
+    });
+  });
+
+  /* deep link ?tab=course or #course */
+  function initFromHash(){
+    var h = location.hash.replace('#','');
+    if(h && document.getElementById(h) && document.getElementById(h).classList.contains('page')) showTab(h);
+  }
+  initFromHash();
+  window.addEventListener('hashchange', initFromHash);
+
+  /* ---------------- ACTIVITIES GRID ---------------- */
+  var grid = document.getElementById('actGrid');
+  grid.innerHTML = ACTIVITIES.map(function(a){
+    return '<button class="act-card" data-id="' + a.id + '" aria-haspopup="dialog">' +
+      '<div class="act-top"><span class="act-num">Activity ' + a.num + '</span><span class="act-tag">' + a.tag + '</span></div>' +
+      '<h3 class="act-title">' + a.title + '</h3>' +
+      '<p class="act-summary">' + a.summary + '</p>' +
+      '<div class="act-foot"><span>' + a.evidence + '</span><span class="open">Open →</span></div>' +
+    '</button>';
+  }).join('');
+
+  /* ---------------- AUTHOR STRIP ---------------- */
+  var strip = document.getElementById('authorStrip');
+  strip.innerHTML = AUTHOR_PHOTOS.map(function(p,i){
+    return '<button class="strip-item" data-src="' + p.src + '" data-cap="' + p.cap + '" aria-label="Enlarge photo ' + (i+1) + '">' +
+      '<img src="' + p.src + '" alt="' + p.cap + '" loading="lazy"></button>';
+  }).join('');
+
+  /* ---------------- OVERLAY ---------------- */
+  var overlay = document.getElementById('overlay');
+  var ovTitle = document.getElementById('overlayTitle');
+  var ovSub = document.getElementById('overlaySub');
+  var ovDetail = document.getElementById('overlayDetail');
+  var ovViewer = document.getElementById('overlayViewer');
+  var ovFolio = document.getElementById('overlayFolio');
+  var lastFocus = null;
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function renderViewer(a){
+    ovViewer.innerHTML = '';
+    var m = a.media;
+    if(m.type === 'gallery'){
+      galleryFiles = m.files;
+      var stage = document.createElement('div');
+      stage.className = 'viewer-stage';
+      stage.innerHTML = '<img src="' + IMG + a.id + '/' + m.files[0] + '" alt="' + esc(m.cap) + '" id="viewerMain">' +
+        '<span class="viewer-counter" id="viewerCount">1 / ' + m.files.length + '</span>' +
+        (m.files.length > 1 ? '<button class="viewer-nav viewer-nav--prev" id="vPrev" aria-label="Previous image">‹</button><button class="viewer-nav viewer-nav--next" id="vNext" aria-label="Next image">›</button>' : '');
+      var thumbs = document.createElement('div');
+      thumbs.className = 'viewer-thumbs';
+      thumbs.innerHTML = m.files.map(function(f,i){
+        return '<button class="viewer-thumb' + (i===0?' is-active':'') + '" data-i="' + i + '" aria-label="Photo ' + (i+1) + '">' +
+          '<img src="' + IMG + a.id + '/' + f + '" alt="" loading="lazy"></button>';
+      }).join('');
+      ovViewer.appendChild(stage);
+      ovViewer.appendChild(thumbs);
+
+      var vMain = document.getElementById('viewerMain');
+      var vCount = document.getElementById('viewerCount');
+      var vi = 0;
+      function setImg(i){
+        vi = (i + m.files.length) % m.files.length;
+        vMain.src = IMG + a.id + '/' + m.files[vi];
+        vCount.textContent = (vi+1) + ' / ' + m.files.length;
+        thumbs.querySelectorAll('.viewer-thumb').forEach(function(t){
+          t.classList.toggle('is-active', +t.dataset.i === vi);
+        });
+      }
+      vMain.addEventListener('click', function(){ openLightbox(IMG + a.id + '/' + m.files[vi], m.cap, m.files, vi, a.id); });
+      var vPrev = document.getElementById('vPrev');
+      var vNext = document.getElementById('vNext');
+      if(vPrev) vPrev.addEventListener('click', function(){ setImg(vi-1); });
+      if(vNext) vNext.addEventListener('click', function(){ setImg(vi+1); });
+      thumbs.querySelectorAll('.viewer-thumb').forEach(function(t){
+        t.addEventListener('click', function(){ setImg(+t.dataset.i); });
+      });
+    } else if(m.type === 'cert'){
+      ovViewer.innerHTML = '<div class="viewer-stage viewer-stage--doc"><iframe src="' + m.file + '" title="' + esc(m.name) + '"></iframe></div>' +
+        '<div class="viewer-file" style="margin-top:.9rem"><div><div class="f-name">' + esc(m.name) + '</div><div class="f-meta">Arden University · Certificate of Achievement</div></div>' +
+        '<div class="actions" style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn btn--line" href="' + m.file + '" download>Download PDF</a></div></div>';
+    } else if(m.type === 'pptx'){
+      ovViewer.innerHTML = '<div class="viewer-file"><div><div class="f-name">' + esc(m.name) + '</div><div class="f-meta">Gamma AI · PowerPoint presentation</div></div>' +
+        '<div class="actions" style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn btn--accent" href="' + m.file + '" download>Download presentation</a></div></div>';
+    } else if(m.type === 'drive'){
+      ovViewer.innerHTML = '<div class="viewer-link"><div><div class="l-title">' + esc(m.name) + '</div><div class="l-sub">Mental health advocacy · Google Drive</div></div>' +
+        '<a class="btn btn--accent" href="' + m.url + '" target="_blank" rel="noopener">Watch the video ↗</a></div>';
+    }
+  }
+  var galleryFiles = [];
+
+  function openOverlay(id){
+    var a = ACTIVITIES.find(function(x){ return x.id === id; });
+    if(!a) return;
+    lastFocus = document.activeElement;
+    ovTitle.textContent = a.title;
+    ovSub.textContent = a.num + ' · ' + a.tag;
+    ovFolio.textContent = 'FR · E-Portfolio · ' + a.num;
+    ovDetail.innerHTML = a.detail.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('');
+    renderViewer(a);
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('overlayClose').focus();
+  }
+  function closeOverlay(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    if(lastFocus) lastFocus.focus();
+  }
+  grid.addEventListener('click', function(e){
+    var card = e.target.closest('.act-card');
+    if(card) openOverlay(card.dataset.id);
+  });
+  document.getElementById('overlayClose').addEventListener('click', closeOverlay);
+  overlay.addEventListener('click', function(e){
+    if(e.target === overlay) closeOverlay();
+  });
+
+  /* ---------------- LIGHTBOX ---------------- */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbIdx = 0, lbList = [], lbDir = '';
+
+  function openLightbox(src, cap, list, idx, dir){
+    lbImg.src = src;
+    lbImg.alt = cap;
+    lbCap.textContent = cap;
+    lbList = list || [];
+    lbIdx = idx || 0;
+    lbDir = dir || '';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function lbStep(d){
+    if(!lbList.length) return;
+    lbIdx = (lbIdx + d + lbList.length) % lbList.length;
+    lbImg.src = (lbDir === 'author' ? '' : IMG + lbDir + '/') + lbList[lbIdx];
+    lbCap.textContent = lbDir === 'author' ? AUTHOR_PHOTOS[lbIdx].cap : 'Photo';
+  }
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click', function(){ lbStep(-1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ lbStep(1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLightbox(); });
+  strip.addEventListener('click', function(e){
+    var item = e.target.closest('.strip-item');
+    if(!item) return;
+    openLightbox(item.dataset.src, item.dataset.cap, null, 0, 'author');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      if(lb.classList.contains('open')) closeLightbox();
+      else if(overlay.classList.contains('open')) closeOverlay();
+      return;
+    }
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'ArrowLeft') lbStep(-1);
+    else if(e.key === 'ArrowRight') lbStep(1);
+  });
+})();
+</script>
+</body>
+</html>

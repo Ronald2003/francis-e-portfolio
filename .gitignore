@@ -1,0 +1,12 @@
+# Python build helper
+__pycache__/
+*.pyc
+build_assets.py
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
