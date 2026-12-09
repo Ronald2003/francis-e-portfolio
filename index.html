@@ -168,10 +168,10 @@ body::before{
 /* ============================ HOME / HERO ============================ */
 .hero{
   min-height:calc(100svh - var(--nav));
-  display:flex;flex-direction:column;justify-content:center;
-  padding:clamp(48px,8vh,80px) 0 clamp(32px,5vh,56px);
+  display:flex;flex-direction:column;justify-content:flex-start;
+  padding:clamp(20px,3vh,36px) 0 clamp(32px,5vh,56px);
 }
-.hero-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2.4rem}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:clamp(1.4rem,3vh,2rem)}
 .hero-stamp{
   display:inline-flex;align-items:center;gap:.6rem;
   font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;
